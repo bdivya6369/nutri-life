@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NutriLife - Global healthy food, nutrition and lifestyle tracker">
+  <title>NutriLife | Global Food & Wellness</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="logo" href="#home">🌿 NutriLife</a>
+  <nav id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#explore">Food Explorer</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#tracker">My Tracker</a>
+    <a href="#facts">Nutrition Facts</a>
+  </nav>
+  <div class="nav-actions">
+    <select id="language" aria-label="Language">
+      <option value="en">English</option>
+      <option value="ta">தமிழ்</option>
+    </select>
+    <button class="profile-btn" onclick="openProfile()">My Profile</button>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="eyebrow">YOUR GLOBAL WELLNESS COMPANION</span>
+    <h1>Eat Well.<br><span>Live Better.</span></h1>
+    <p>Discover nutritious foods, explore world cuisines and build healthy everyday habits with NutriLife.</p>
+    <div class="hero-buttons">
+      <a href="#explore" class="primary-btn">Explore Foods →</a>
+      <a href="#tracker" class="secondary-btn">Track My Food</a>
+    </div>
+    <div class="hero-note">🌱 Healthy choices. Every culture. Every day.</div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=900" alt="Fresh healthy salad bowl">
+    <div class="floating-card">🥗 <span><b>Eat colourful</b><small>Celebrate fresh foods</small></span></div>
+  </div>
+</section>
+
+<section class="welcome-strip">
+  <div>
+    <span class="eyebrow">WELCOME TO NUTRILIFE</span>
+    <h2 id="welcomeName">Your wellness journey starts here.</h2>
+    <p id="welcomeRegion">Explore healthy food from around the world.</p>
+  </div>
+  <button class="outline-btn" onclick="openProfile()">Set up my profile →</button>
+</section>
+
+<section class="section" id="explore">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">DISCOVER & LEARN</span>
+      <h2>Explore Healthy Foods</h2>
+      <p>Find familiar local foods and discover new international ingredients.</p>
+    </div>
+  </div>
+
+  <div class="search-row">
+    <input id="foodSearch" type="search" placeholder="🔍 Search food, e.g. Ragi, Apple, Oats..." oninput="renderFoods()">
+    <select id="foodCategory" onchange="renderFoods()">
+      <option value="all">All Categories</option>
+      <option value="fruit">Fruits</option>
+      <option value="vegetable">Vegetables</option>
+      <option value="grain">Grains</option>
+      <option value="protein">Protein foods</option>
+      <option value="dairy">Dairy</option>
+    </select>
+    <select id="foodRegion" onchange="renderFoods()">
+      <option value="all">All Cuisines</option>
+      <option value="South Indian">South Indian</option>
+      <option value="Indian">Indian</option>
+      <option value="Asian">Asian</option>
+      <option value="International">International</option>
+    </select>
+  </div>
+  <div class="food-grid" id="foodGrid"></div>
+</section>
+
+<section class="section recipes-section" id="recipes">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">COOK SOMETHING GOOD</span>
+      <h2>Healthy Recipes</h2>
+      <p>Simple ingredients, easy cooking methods and useful nutrition information.</p>
+    </div>
+  </div>
+  <div class="recipe-grid" id="recipeGrid"></div>
+</section>
+
+<section class="section tracker-section" id="tracker">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">YOUR DAILY JOURNAL</span>
+      <h2>My Food & Lifestyle Tracker</h2>
+      <p>Record your meals and learn about your everyday food choices.</p>
+    </div>
+    <span class="date-label" id="todayDate"></span>
+  </div>
+
+  <div class="tracker-grid">
+    <div class="panel meal-panel">
+      <h3>🍽️ Add a food entry</h3>
+      <label>Food item</label>
+      <select id="trackFood"></select>
+      <label>Quantity (grams)</label>
+      <input type="number" id="trackGrams" min="1" max="5000" value="100">
+      <label>Meal</label>
+      <select id="trackMeal">
+        <option>Breakfast</option>
+        <option>Lunch</option>
+        <option>Snack</option>
+        <option>Dinner</option>
+      </select>
+      <button class="primary-btn full-btn" onclick="addFoodEntry()">+ Add to food diary</button>
+      <p class="small-note">Nutrition values are estimates based on the food database.</p>
+    </div>
+
+    <div class="panel progress-panel">
+      <h3>📊 Today's food summary</h3>
+      <div class="stat-grid">
+        <div class="stat"><strong id="totalFoods">0</strong><span>Food entries</span></div>
+        <div class="stat"><strong id="totalFruits">0 g</strong><span>Fruit & vegetable entries</span></div>
+        <div class="stat"><strong id="totalProtein">0 g</strong><span>Estimated protein</span></div>
+        <div class="stat"><strong id="totalFibre">0 g</strong><span>Estimated fibre</span></div>
+      </div>
+      <h4>Fruit & vegetable reference</h4>
+      <div class="progress-track"><div id="produceBar"></div></div>
+      <p id="produceText" class="small-note">0 g recorded. WHO reference: 400 g per day for people over 10.</p>
+    </div>
+  </div>
+
+  <div class="panel diary-panel">
+    <div class="diary-heading">
+      <h3>Today's food diary</h3>
+      <button class="outline-btn" onclick="clearDiary()">Clear today's diary</button>
+    </div>
+    <div id="diaryList" class="diary-list">No food entries yet. Add your first meal above.</div>
+  </div>
+
+  <div class="panel water-panel">
+    <div>
+      <h3>💧 Water Habit Tracker</h3>
+      <p>Record the water you drink. Individual hydration needs vary.</p>
+      <strong id="waterTotal">0 ml</strong>
+    </div>
+    <div class="water-actions">
+      <button class="outline-btn" onclick="addWater(250)">+ 250 ml</button>
+      <button class="outline-btn" onclick="addWater(500)">+ 500 ml</button>
+      <button class="outline-btn" onclick="resetWater()">Reset</button>
+    </div>
+  </div>
+</section>
+
+<section class="section facts-section" id="facts">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">LEARN WITH TRUSTED INFORMATION</span>
+      <h2>Nutrition Facts & Benefits</h2>
+      <p>Understand food nutrients and the role they play in everyday health.</p>
+    </div>
+  </div>
+
+  <div class="facts-grid">
+    <article class="fact-card">
+      <div class="fact-icon">🥬</div>
+      <h3>Fibre</h3>
+      <p>Supports normal digestion and helps maintain bowel regularity.</p>
+      <span class="fact-tag">Found in vegetables, fruits, beans and whole grains</span>
+    </article>
+    <article class="fact-card">
+      <div class="fact-icon">🥚</div>
+      <h3>Protein</h3>
+      <p>Helps build and repair body tissues and supports normal body functions.</p>
+      <span class="fact-tag">Found in pulses, eggs, dairy and other foods</span>
+    </article>
+    <article class="fact-card">
+      <div class="fact-icon">🍊</div>
+      <h3>Vitamin C</h3>
+      <p>Supports immune function and helps the body absorb iron from plant foods.</p>
+      <span class="fact-tag">Found in citrus fruits, guava and peppers</span>
+    </article>
+    <article class="fact-card">
+      <div class="fact-icon">🥛</div>
+      <h3>Calcium</h3>
+      <p>Important for healthy bones, teeth and normal muscle function.</p>
+      <span class="fact-tag">Found in dairy, fortified foods and some greens</span>
+    </article>
+  </div>
+
+  <div class="reference-panel">
+    <h3>🌍 Global nutrition facts</h3>
+    <div class="reference-grid">
+      <div><strong>400 g</strong><p>WHO daily fruit and vegetable benchmark for people over 10.</p></div>
+      <div><strong>5–7 groups</strong><p>ICMR-NIN guidance on consuming a variety of food groups.</p></div>
+      <div><strong>50%</strong><p>ICMR-NIN recommendation that at least half of cereal and grain intake should be whole grains.</p></div>
+    </div>
+    <p class="small-note">These are dietary guidance figures, not a personalized health score or a guarantee of health outcomes.</p>
+    <div class="source-links">
+      <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO – Healthy Diet ↗</a>
+      <a href="https://www.nin.res.in/" target="_blank" rel="noopener">ICMR-NIN ↗</a>
+      <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section lifestyle-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">SMALL DAILY HABITS</span>
+      <h2>Healthy Lifestyle Checklist</h2>
+      <p>Build balanced habits without pressure or perfection.</p>
+    </div>
+  </div>
+  <div class="habit-grid">
+    <label class="habit"><input type="checkbox" class="habit-check"> 🥗 Include different vegetables</label>
+    <label class="habit"><input type="checkbox" class="habit-check"> 🍎 Enjoy a variety of fruits</label>
+    <label class="habit"><input type="checkbox" class="habit-check"> 🌾 Include whole grains</label>
+    <label class="habit"><input type="checkbox" class="habit-check"> 💧 Remember to drink water</label>
+    <label class="habit"><input type="checkbox" class="habit-check"> 🚶 Enjoy some daily movement</label>
+    <label class="habit"><input type="checkbox" class="habit-check"> 😴 Make time for enough sleep</label>
+  </div>
+  <p id="habitStatus" class="small-note">Your healthy habits are personal. Tick the habits you complete.</p>
+</section>
+
+<section class="section quiz-section">
+  <div class="quiz-box">
+    <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+    <h2>Nutrition Mini Quiz</h2>
+    <p id="quizQuestion">Which nutrient is important for normal digestion?</p>
+    <div id="quizOptions" class="quiz-options"></div>
+    <p id="quizFeedback" aria-live="polite"></p>
+    <button class="primary-btn" onclick="nextQuestion()">Next Question →</button>
+  </div>
+</section>
+
+<section class="section contact-section" id="contact">
+  <div class="contact-box">
+    <span class="eyebrow">WE VALUE YOUR VOICE</span>
+    <h2>Share Your Feedback</h2>
+    <p>Tell us how we can improve your NutriLife experience.</p>
+    <form id="feedbackForm">
+      <input id="feedbackName" placeholder="Your name" required>
+      <select id="feedbackRating" required>
+        <option value="">Rate your experience</option>
+        <option>Excellent</option>
+        <option>Very Good</option>
+        <option>Good</option>
+        <option>Needs Improvement</option>
+      </select>
+      <textarea id="feedbackMessage" placeholder="Write your feedback..." required></textarea>
+      <button class="primary-btn" type="submit">Submit Feedback</button>
+    </form>
+    <p id="feedbackStatus" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#home">🌿 NutriLife</a>
+  <p>Eat Well. Live Better. Respect Every Food Culture.</p>
+  <p class="small-note">Educational information only. Not a medical or personalized diet service.</p>
+  <p>© 2026 NutriLife. Frontend educational project.</p>
+</footer>
+
+<!-- Profile popup -->
+<div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeProfile()" aria-label="Close">×</button>
+    <span class="eyebrow">PERSONALISE YOUR EXPERIENCE</span>
+    <h2 id="profileTitle">Your Nutrition Profile</h2>
+    <form id="profileForm">
+      <label>Full name</label>
+      <input id="userName" placeholder="Enter your name" required>
+
+      <label>Age</label>
+      <input id="userAge" type="number" min="1" max="120" placeholder="Enter age" required>
+
+      <label>Gender (optional)</label>
+      <select id="userGender">
+        <option value="">Prefer not to say</option>
+        <option>Female</option>
+        <option>Male</option>
+        <option>Other</option>
+      </select>
+
+      <label>Country</label>
+      <input id="userCountry" list="countries" placeholder="Type your country" required>
+      <datalist id="countries">
+        <option value="India"><option value="United States">
+        <option value="United Kingdom"><option value="Canada">
+        <option value="Australia"><option value="Sri Lanka">
+        <option value="Singapore"><option value="Malaysia">
+        <option value="Japan"><option value="France">
+        <option value="Germany"><option value="Brazil">
+        <option value="South Africa"><option value="Other">
+      </datalist>
+
+      <label>State / Region</label>
+      <input id="userRegion" placeholder="Example: Tamil Nadu">
+
+      <label>Food culture</label>
+      <select id="userCulture">
+        <option>South Indian</option>
+        <option>North Indian</option>
+        <option>East Indian</option>
+        <option>West Indian</option>
+        <option>Asian</option>
+        <option>Mediterranean</option>
+        <option>Western</option>
+        <option>African</option>
+        <option>Mixed / International</option>
+      </select>
+
+      <label>Food preference</label>
+      <select id="userPreference">
+        <option>Vegetarian</option>
+        <option>Non-vegetarian</option>
+        <option>Vegan</option>
+        <option>Eggetarian</option>
+        <option>No preference</option>
+      </select>
+      <button class="primary-btn full-btn" type="submit">Save My Profile</button>
+    </form>
+    <p class="small-note">Your profile is saved locally in this browser. Avoid entering sensitive personal information.</p>
+  </div>
+</div>
+
+<!-- Food details popup -->
+<div class="modal" id="foodModal" role="dialog" aria-modal="true">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeFood()" aria-label="Close">×</button>
+    <div id="foodDetails"></div>
+  </div>
+</div>
+
+<!-- Recipe details popup -->
+<div class="modal" id="recipeModal" role="dialog" aria-modal="true">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeRecipe()" aria-label="Close">×</button>
+    <div id="recipeDetails"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
